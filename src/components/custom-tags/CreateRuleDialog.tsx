@@ -322,12 +322,13 @@ export function CreateRuleDialog({
 
           {/* 4. Tag Selection — visible after at least one asset */}
           {assetIds.length > 0 && (
-            <div className="space-y-2" onFocus={handleTagFieldFocus}>
+            <div className="space-y-2">
               <Label>Tags</Label>
               <MultiSelectCombobox
                 items={tags}
                 selectedIds={tagIds}
                 onSelectionChange={handleTagSelectionChange}
+                onOpenChange={(isOpen) => { if (isOpen) handleTagFieldFocus(); }}
                 placeholder="Search and select tags..."
                 emptyMessage="No tags found"
                 loading={isLoadingTags}

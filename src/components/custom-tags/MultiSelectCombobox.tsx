@@ -41,6 +41,8 @@ interface MultiSelectComboboxProps {
   disabled?: boolean;
   /** Max chips to show before "+N more" */
   maxChips?: number;
+  /** Called when the popover opens or closes */
+  onOpenChange?: (open: boolean) => void;
 }
 
 const ITEM_HEIGHT = 32;
@@ -55,6 +57,7 @@ export function MultiSelectCombobox({
   loading = false,
   disabled = false,
   maxChips = 5,
+  onOpenChange: onOpenChangeProp,
 }: MultiSelectComboboxProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -129,7 +132,7 @@ export function MultiSelectCombobox({
 
   return (
     <div className="space-y-2">
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover open={open} onOpenChange={(v) => { setOpen(v); onOpenChangeProp?.(v); }}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
